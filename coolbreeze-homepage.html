@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cool Breeze Comfort | HVAC Dallas–Fort Worth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1B3352;
+    --blue: #1565C0;
+    --blue-bright: #1E88E5;
+    --ice: #E3F2FD;
+    --ice-mid: #BBDEFB;
+    --orange: #F57C00;
+    --orange-light: #FFB74D;
+    --white: #FFFFFF;
+    --off-white: #F8F9FA;
+    --gray-light: #ECEFF1;
+    --gray: #90A4AE;
+    --text-dark: #1A2332;
+    --text-mid: #455A64;
+    --text-light: #78909C;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Lato', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--text-dark);
+    background: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.96);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--white);
+    letter-spacing: -0.3px;
+  }
+  .nav-logo span { color: var(--orange-light); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14px; font-weight: 400; letter-spacing: 0.03em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-cta {
+    background: var(--orange);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: #E65100; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 68px 0 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(21,101,192,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,124,0,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  /* SVG snowflake/AC pattern */
+  .hero-bg-dots {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: radial-gradient(circle, #fff 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .hero-left {
+    padding: 80px 6% 80px 8%;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: var(--orange-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 28px;
+  }
+  .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange-light); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+  .hero-headline {
+    font-family: var(--serif);
+    font-size: clamp(38px, 4.5vw, 58px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--ice-mid);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 40px;
+    max-width: 480px;
+    font-weight: 300;
+  }
+  .hero-sub strong { color: rgba(255,255,255,0.9); font-weight: 700; }
+
+  .hero-buttons { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+  .btn-primary {
+    background: var(--orange);
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(245,124,0,0.35);
+  }
+  .btn-primary:hover { background: #E65100; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,124,0,0.45); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 15px 28px;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.25);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  .trust-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .trust-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+  .trust-pill svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  /* Hero right — visual */
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 8% 80px 4%;
+  }
+
+  .hero-visual-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 16px;
+    padding: 32px;
+    width: 100%;
+    max-width: 400px;
+    backdrop-filter: blur(10px);
+    position: relative;
+  }
+
+  /* AC unit SVG illustration */
+  .ac-illustration {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0D2137 0%, #1B3F6A 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.45); letter-spacing: 0.05em; }
+
+  .review-snippet {
+    background: rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .reviewer-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+  }
+  .review-text { font-size: 12.5px; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .review-name { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 5px; }
+  .stars { color: #FFB74D; font-size: 12px; margin-bottom: 3px; }
+
+  .live-badge {
+    position: absolute;
+    top: -12px;
+    right: 20px;
+    background: #2E7D32;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #69F0AE; animation: pulse 1.5s infinite; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--ice);
+    padding: 20px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid var(--ice-mid);
+  }
+  .trust-bar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--navy-mid);
+    font-weight: 700;
+  }
+  .trust-bar-item svg { color: var(--blue); }
+  .trust-bar-item span { font-weight: 300; color: var(--text-mid); font-size: 13px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 90px 8%; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--orange);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(30px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.18;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+  }
+  .section-sub {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-mid);
+    max-width: 560px;
+    font-weight: 300;
+  }
+
+  /* ── STORY SECTION ── */
+  .story-section {
+    background: var(--navy);
+    color: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .story-section .section-title { color: var(--white); }
+  .story-section .section-sub { color: rgba(255,255,255,0.6); max-width: 100%; }
+
+  .owner-quote {
+    font-family: var(--serif);
+    font-size: 20px;
+    font-style: italic;
+    color: var(--ice-mid);
+    line-height: 1.65;
+    border-left: 3px solid var(--orange);
+    padding-left: 24px;
+    margin: 32px 0;
+  }
+
+  .owner-sig {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .owner-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1565C0, #0D47A1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    border: 2px solid rgba(255,255,255,0.15);
+  }
+  .owner-name { font-weight: 700; font-size: 15px; color: var(--white); }
+  .owner-title { font-size: 13px; color: rgba(255,255,255,0.45); }
+
+  /* Story right visual */
+  .story-visual { position: relative; }
+  .story-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(145deg, #1B3352 0%, #0D2137 100%);
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .story-overlay-card {
+    position: absolute;
+    bottom: -24px;
+    left: -24px;
+    background: var(--orange);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 20px 24px;
+    width: 200px;
+  }
+  .story-overlay-num {
+    font-family: var(--serif);
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .story-overlay-text { font-size: 13px; opacity: 0.9; }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--off-white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .service-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 32px 28px;
+    border: 1px solid var(--gray-light);
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--blue);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); border-color: var(--ice-mid); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: var(--ice);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service-title { font-family: var(--serif); font-size: 20px; font-weight: 700; margin-bottom: 12px; color: var(--text-dark); }
+  .service-desc { font-size: 14px; line-height: 1.75; color: var(--text-mid); font-weight: 300; }
+  .service-price { margin-top: 16px; font-size: 13px; font-weight: 700; color: var(--blue); }
+
+  /* ── HOW IT WORKS ── */
+  .process-section {
+    background: var(--white);
+    text-align: center;
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, var(--ice-mid), var(--blue-bright), var(--ice-mid));
+  }
+  .process-step { padding: 0 20px; }
+  .step-num {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--ice);
+  }
+  .step-title { font-family: var(--serif); font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+  .step-desc { font-size: 13px; color: var(--text-mid); line-height: 1.7; font-weight: 300; }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--navy); color: var(--white); }
+  .reviews-section .section-title { color: var(--white); }
+  .rating-big {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .rating-num { font-family: var(--serif); font-size: 64px; font-weight: 900; color: var(--white); line-height: 1; }
+  .rating-stars-col { display: flex; flex-direction: column; gap: 4px; }
+  .rating-stars { color: #FFB74D; font-size: 20px; letter-spacing: 2px; }
+  .rating-count { font-size: 14px; color: rgba(255,255,255,0.45); }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 28px;
+    transition: background 0.2s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.08); }
+  .review-stars { color: #FFB74D; font-size: 14px; margin-bottom: 14px; }
+  .review-body { font-size: 14px; line-height: 1.8; color: rgba(255,255,255,0.7); margin-bottom: 20px; font-weight: 300; font-family: var(--serif); font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-init {
+    width: 36px; height: 36px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: var(--white);
+    flex-shrink: 0;
+  }
+  .reviewer-info { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); }
+  .reviewer-loc { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--orange) 0%, #E65100 100%);
+    text-align: center;
+    padding: 90px 8%;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 50%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+  .cta-section .section-label { color: rgba(255,255,255,0.7); }
+  .cta-title {
+    font-family: var(--serif);
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    color: var(--white);
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  .cta-sub { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 40px; font-weight: 300; position: relative; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .btn-white {
+    background: var(--white);
+    color: var(--orange);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 36px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.25); }
+  .btn-outline-white {
+    background: transparent;
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 15px 32px;
+    border-radius: 4px;
+    border: 2px solid rgba(255,255,255,0.5);
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline-white:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080F18;
+    padding: 48px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .footer-logo { font-family: var(--serif); font-size: 20px; color: var(--white); }
+  .footer-logo span { color: var(--orange-light); }
+  .footer-info { font-size: 13px; color: rgba(255,255,255,0.35); line-height: 1.8; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: rgba(255,255,255,0.8); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero-eyebrow { animation: fadeUp 0.6s ease both; }
+  .hero-headline { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-buttons { animation: fadeUp 0.6s 0.3s ease both; }
+  .trust-row { animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-visual-card { animation: fadeUp 0.8s 0.35s ease both; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .story-section { grid-template-columns: 1fr; }
+    .story-overlay-card { display: none; }
+    .process-steps { grid-template-columns: 1fr 1fr; }
+    .process-steps::before { display: none; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cool Breeze <span>Comfort</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#story">About Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Free Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-dots"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-dot"></div>
+      Same-day service available · Dallas–Fort Worth
+    </div>
+
+    <h1 class="hero-headline">
+      Your AC Breaks<br>
+      in July. <em>We Pick<br>
+      Up the Phone.</em>
+    </h1>
+
+    <p class="hero-sub">
+      Family-owned HVAC serving DFW since 2009. <strong>Fair prices, honest work,</strong> and a team that actually shows up when they say they will — without the big-company runaround.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">Get a Free Estimate</a>
+      <a href="tel:2145550183" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.06 1.18 2 2 0 012.06 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+        (214) 555-0183
+      </a>
+    </div>
+
+    <div class="trust-row">
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        Licensed & insured
+      </div>
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        No hidden fees
+      </div>
+      <div class="trust-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        4.9★ · 600+ reviews
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-visual-card">
+      <div class="live-badge"><div class="live-dot"></div> Available Today</div>
+
+      <!-- AC unit SVG illustration -->
+      <div class="ac-illustration">
+        <svg width="320" height="200" viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background -->
+          <rect width="320" height="200" fill="url(#bgGrad)"/>
+          <defs>
+            <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#0D2137"/>
+              <stop offset="100%" style="stop-color:#1B3F6A"/>
+            </linearGradient>
+            <linearGradient id="acGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#37474F"/>
+              <stop offset="100%" style="stop-color:#263238"/>
+            </linearGradient>
+            <linearGradient id="coldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#1E88E5;stop-opacity:0"/>
+              <stop offset="50%" style="stop-color:#90CAF9;stop-opacity:0.6"/>
+              <stop offset="100%" style="stop-color:#1E88E5;stop-opacity:0"/>
+            </linearGradient>
+          </defs>
+
+          <!-- House outline -->
+          <polygon points="160,20 40,90 40,180 280,180 280,90" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5"/>
+
+          <!-- Window AC unit body -->
+          <rect x="100" y="85" width="120" height="70" rx="4" fill="url(#acGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+          <!-- Grille lines -->
+          <line x1="110" y1="95" x2="110" y2="145" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="120" y1="95" x2="120" y2="145" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="130" y1="95" x2="130" y2="145" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <line x1="140" y1="95" x2="140" y2="145" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+          <!-- Control panel -->
+          <rect x="152" y="88" width="60" height="64" rx="2" fill="rgba(0,0,0,0.3)" stroke="rgba(255,255,255,0.08)" stroke-width="0.5"/>
+          <!-- Display -->
+          <rect x="158" y="95" width="46" height="22" rx="3" fill="#0D1B2A" stroke="rgba(30,136,229,0.5)" stroke-width="0.5"/>
+          <text x="181" y="111" text-anchor="middle" font-family="monospace" font-size="13" font-weight="700" fill="#1E88E5">72°F</text>
+          <!-- Buttons -->
+          <circle cx="165" cy="130" r="5" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <circle cx="181" cy="130" r="5" fill="#1565C0" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <circle cx="197" cy="130" r="5" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+          <!-- Power indicator -->
+          <circle cx="200" cy="97" r="3" fill="#4CAF50"/>
+
+          <!-- Cold air waves -->
+          <path d="M 60 105 Q 80 95 100 105" fill="none" stroke="rgba(144,202,249,0.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <path d="M 50 115 Q 75 102 100 115" fill="none" stroke="rgba(144,202,249,0.3)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <path d="M 55 125 Q 78 115 100 125" fill="none" stroke="rgba(144,202,249,0.25)" stroke-width="1.5" stroke-dasharray="3,3"/>
+          <path d="M 65 135 Q 82 128 100 135" fill="none" stroke="rgba(144,202,249,0.2)" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+          <!-- Snowflake symbols -->
+          <text x="45" y="98" font-size="14" fill="rgba(144,202,249,0.5)" text-anchor="middle">❄</text>
+          <text x="30" y="120" font-size="10" fill="rgba(144,202,249,0.3)" text-anchor="middle">❄</text>
+          <text x="55" y="148" font-size="11" fill="rgba(144,202,249,0.3)" text-anchor="middle">❄</text>
+
+          <!-- Temp arrows going down (getting cool) -->
+          <text x="265" y="90" font-size="11" fill="rgba(144,202,249,0.5)" text-anchor="middle">98°</text>
+          <text x="265" y="108" font-size="10" fill="rgba(144,202,249,0.35)" text-anchor="middle">↓</text>
+          <text x="265" y="124" font-size="11" fill="rgba(144,202,249,0.5)" text-anchor="middle">72°</text>
+
+          <!-- Floor -->
+          <rect x="40" y="178" width="240" height="3" rx="1" fill="rgba(255,255,255,0.08)"/>
+
+          <!-- Tagline -->
+          <text x="160" y="196" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.25)" letter-spacing="1">COOL BREEZE COMFORT · DALLAS TX</text>
+        </svg>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <span class="stat-num">15+</span>
+          <div class="stat-label">Yrs in DFW</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">4.9★</span>
+          <div class="stat-label">Avg rating</div>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">600+</span>
+          <div class="stat-label">Happy homes</div>
+        </div>
+      </div>
+
+      <div class="review-snippet">
+        <div class="reviewer-avatar" style="background: linear-gradient(135deg, #1565C0, #0D47A1);">ST</div>
+        <div>
+          <div class="stars">★★★★★</div>
+          <div class="review-text">"Fixed my AC in 90 mins on a Saturday. Half the price I was quoted elsewhere."</div>
+          <div class="review-name">Sandra T. · Plano, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-bar-item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+    Licensed & Insured &nbsp;<span>Texas HVAC License #TACLB123456</span>
+  </div>
+  <div class="trust-bar-item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+    Same-Day Service &nbsp;<span>Call by 2pm, we're there today</span>
+  </div>
+  <div class="trust-bar-item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"></path></svg>
+    Upfront Pricing &nbsp;<span>No surprise charges, ever</span>
+  </div>
+  <div class="trust-bar-item">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+    Family-Owned &nbsp;<span>Mike & the Reyes crew since 2009</span>
+  </div>
+</div>
+
+<!-- STORY SECTION -->
+<section class="story-section" id="story">
+  <div>
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">We started because we were tired of the runaround too.</h2>
+    <div class="owner-quote">
+      "I worked for the big HVAC chains for 11 years. Watched them overcharge customers, upsell parts they didn't need, and send techs who didn't care. So I started Cool Breeze with a simple rule: treat every home like it's my mom's house."
+    </div>
+    <div class="owner-sig">
+      <div class="owner-avatar">MR</div>
+      <div>
+        <div class="owner-name">Mike Reyes</div>
+        <div class="owner-title">Owner & Lead Technician · Cool Breeze Comfort</div>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top: 28px;">My wife Teresa handles scheduling — she'll actually pick up the phone. My son Carlos does installs. We're not a call center. We're your neighbors.</p>
+  </div>
+
+  <div class="story-visual">
+    <div class="story-img-wrap">
+      <!-- Tech at work SVG illustration -->
+      <svg width="340" height="420" viewBox="0 0 340 420" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="storyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#1B3352"/>
+            <stop offset="100%" style="stop-color:#0D2137"/>
+          </linearGradient>
+          <linearGradient id="vanGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#1565C0"/>
+            <stop offset="100%" style="stop-color:#0D47A1"/>
+          </linearGradient>
+          <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#1A3A5C"/>
+            <stop offset="100%" style="stop-color:#0D2137"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Sky -->
+        <rect width="340" height="420" fill="url(#storyBg)"/>
+
+        <!-- Sun / heat haze -->
+        <circle cx="280" cy="60" r="35" fill="rgba(255,152,0,0.15)"/>
+        <circle cx="280" cy="60" r="25" fill="rgba(255,152,0,0.2)"/>
+        <circle cx="280" cy="60" r="15" fill="rgba(255,193,7,0.3)"/>
+        <text x="260" y="30" font-family="sans-serif" font-size="10" fill="rgba(255,152,0,0.5)">97°F</text>
+
+        <!-- Ground -->
+        <rect x="0" y="310" width="340" height="110" fill="#0A1929"/>
+        <!-- Road -->
+        <rect x="0" y="320" width="340" height="60" fill="#111D2B"/>
+        <!-- Road markings -->
+        <rect x="155" y="344" width="30" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+
+        <!-- House -->
+        <polygon points="170,140 80,200 80,310 260,310 260,200" fill="#1B3352" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+        <polygon points="170,130 75,195 265,195" fill="#152A42" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+        <!-- Door -->
+        <rect x="148" y="262" width="44" height="48" rx="2" fill="#0F1E2D" stroke="rgba(255,255,255,0.12)" stroke-width="0.5"/>
+        <circle cx="186" cy="286" r="3" fill="rgba(255,193,7,0.6)"/>
+        <!-- Windows -->
+        <rect x="95" y="225" width="40" height="30" rx="2" fill="#1E3A5F" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+        <line x1="115" y1="225" x2="115" y2="255" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <line x1="95" y1="240" x2="135" y2="240" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <rect x="205" y="225" width="40" height="30" rx="2" fill="#1E3A5F" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+        <line x1="225" y1="225" x2="225" y2="255" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <line x1="205" y1="240" x2="245" y2="240" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- AC unit on house -->
+        <rect x="95" y="210" width="30" height="18" rx="2" fill="#37474F" stroke="rgba(255,255,255,0.15)" stroke-width="0.5"/>
+
+        <!-- Service Van -->
+        <rect x="30" y="270" width="140" height="55" rx="4" fill="url(#vanGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+        <!-- Van roof -->
+        <path d="M 40 270 L 55 248 L 145 248 L 160 270" fill="#0D47A1" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- Windows -->
+        <rect x="60" y="252" width="35" height="18" rx="2" fill="rgba(173,216,230,0.3)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+        <rect x="100" y="252" width="35" height="18" rx="2" fill="rgba(173,216,230,0.2)" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
+        <!-- Logo text on van -->
+        <text x="80" y="288" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="700" fill="rgba(255,255,255,0.9)" letter-spacing="0.5">COOL BREEZE</text>
+        <text x="80" y="299" text-anchor="middle" font-family="sans-serif" font-size="7" fill="rgba(255,255,255,0.5)" letter-spacing="0.5">HVAC · (214) 555-0183</text>
+        <!-- Wheels -->
+        <circle cx="65" cy="325" r="12" fill="#1A1A2E" stroke="#37474F" stroke-width="2"/>
+        <circle cx="65" cy="325" r="5" fill="#263238"/>
+        <circle cx="130" cy="325" r="12" fill="#1A1A2E" stroke="#37474F" stroke-width="2"/>
+        <circle cx="130" cy="325" r="5" fill="#263238"/>
+
+        <!-- Technician figure -->
+        <circle cx="215" cy="255" r="14" fill="#F5DEB3"/>
+        <!-- Hard hat -->
+        <ellipse cx="215" cy="246" rx="15" ry="8" fill="#F57C00"/>
+        <rect x="200" y="246" width="30" height="4" rx="0" fill="#E65100"/>
+        <!-- Body / uniform -->
+        <rect x="202" y="269" width="26" height="35" rx="3" fill="#1565C0"/>
+        <!-- Tool belt -->
+        <rect x="200" y="298" width="30" height="6" rx="2" fill="#5D4037"/>
+        <rect x="218" y="295" width="8" height="12" rx="1" fill="#37474F"/>
+        <!-- Arms -->
+        <rect x="185" y="272" width="18" height="8" rx="4" fill="#1565C0" transform="rotate(-20 194 276)"/>
+        <rect x="228" y="272" width="18" height="8" rx="4" fill="#1565C0" transform="rotate(30 237 276)"/>
+        <!-- Wrench in hand -->
+        <line x1="182" y1="282" x2="172" y2="295" stroke="#90A4AE" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="170" cy="297" r="5" fill="none" stroke="#90A4AE" stroke-width="2"/>
+        <!-- Legs -->
+        <rect x="205" y="302" width="10" height="25" rx="2" fill="#37474F"/>
+        <rect x="218" y="302" width="10" height="25" rx="2" fill="#37474F"/>
+        <!-- Boots -->
+        <rect x="203" y="323" width="14" height="7" rx="2" fill="#1A1A2E"/>
+        <rect x="216" y="323" width="14" height="7" rx="2" fill="#1A1A2E"/>
+
+        <!-- Speech bubble -->
+        <rect x="228" y="225" width="95" height="38" rx="6" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.2)" stroke-width="0.5"/>
+        <polygon points="240,263 248,263 244,272" fill="rgba(255,255,255,0.1)"/>
+        <text x="275" y="239" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">"We'll fix it right</text>
+        <text x="275" y="252" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.8)">the first time."</text>
+
+        <!-- Stars rating floating -->
+        <text x="170" y="155" text-anchor="middle" font-size="14" fill="rgba(255,193,7,0.6)">★★★★★</text>
+        <text x="170" y="170" text-anchor="middle" font-family="sans-serif" font-size="9" fill="rgba(255,255,255,0.4)">600+ reviews</text>
+      </svg>
+
+      <div class="story-overlay-card">
+        <div class="story-overlay-num">15+</div>
+        <div class="story-overlay-text">Years keeping DFW families comfortable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div style="max-width: 560px;">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Everything your home needs. Nothing you don't.</h2>
+    <p class="section-sub">We service all makes and models. If we can fix it without replacing it, we'll tell you — and we'll show you why.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"><path d="M14 14.76V3.5a2.5 2.5 0 00-5 0v11.26a4.5 4.5 0 105 0z"></path></svg>
+      </div>
+      <div class="service-title">AC Repair & Tune-Ups</div>
+      <div class="service-desc">Fast diagnosis, honest fix. We'll tell you straight if it's worth repairing or if a new unit makes more sense financially. No pressure, ever.</div>
+      <div class="service-price">From $89 · Most repairs same-day</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+      </div>
+      <div class="service-title">New System Installation</div>
+      <div class="service-desc">We carry top brands and match you to the right-sized unit for your home — not the most expensive one. Financing available for qualifying customers.</div>
+      <div class="service-price">Free in-home estimate · 0% financing</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1565C0" stroke-width="2" stroke-linecap="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M8 12h8M12 8v8"/></svg>
+      </div>
+      <div class="service-title">Heating & Furnace Service</div>
+      <div class="service-desc">Don't wait for a cold snap to find out your heater's out. We service all makes and models — gas, electric, heat pump — before the season hits.</div>
+      <div class="service-price">Annual checkup from $69</div>
+    </div>
+
+    <div class="service-card" style="border-color: #BBDEFB; background: #F8FBFF;">
+      <div class="service-icon" style="background: #1565C0;">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+      </div>
+      <div class="service-title">Annual Maintenance Plans</div>
+      <div class="service-desc">Starting at $89/year. One full system inspection, filter replacement, priority scheduling when things go wrong, and 10% off all repairs.</div>
+      <div class="service-price" style="color: var(--orange);">Most popular · Starting $89/yr</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="process-section">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-title">From your call to cool air — in hours, not days.</h2>
+
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">1</div>
+      <div class="step-title">You Call or Text</div>
+      <div class="step-desc">Teresa picks up — a real person, not a hold queue. Tell us what's wrong and we'll give you a ballpark on the phone.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">2</div>
+      <div class="step-title">We Show Up On Time</div>
+      <div class="step-desc">No 4-hour windows. We give you a 1-hour arrival slot and text you 30 minutes out. Same-day available most days.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">3</div>
+      <div class="step-title">Honest Diagnosis</div>
+      <div class="step-desc">We show you exactly what's wrong and explain your options — repair, replace, or hold. No pressure. You decide.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">4</div>
+      <div class="step-title">Fixed. Guaranteed.</div>
+      <div class="step-desc">All repairs backed by a 90-day labor guarantee. If something's not right, we come back — no charge.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 60px; align-items: start;">
+    <div>
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title" style="font-size: clamp(28px, 3vw, 38px);">600+ Dallas families. One consistent verdict.</h2>
+      <div class="rating-big">
+        <div class="rating-num">4.9</div>
+        <div class="rating-stars-col">
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">Based on 614 reviews<br>Google · Facebook · Yelp</div>
+        </div>
+      </div>
+      <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 20px;">Book Your Service</a>
+    </div>
+
+    <div class="reviews-grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-body">"My AC went out on a Saturday at 2pm. Mike had someone at my house by 4. Fixed in an hour. Price was half what the other company quoted me. Will never call anyone else."</div>
+        <div class="reviewer">
+          <div class="reviewer-init" style="background: linear-gradient(135deg, #1565C0, #0D47A1);">ST</div>
+          <div>
+            <div class="reviewer-info">Sandra T.</div>
+            <div class="reviewer-loc">Plano, TX · Google Review</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-body">"They gave me an honest quote, showed up exactly on time, and cleaned up after themselves. That's all I ask. These guys deliver every single time."</div>
+        <div class="reviewer">
+          <div class="reviewer-init" style="background: linear-gradient(135deg, #2E7D32, #1B5E20);">JW</div>
+          <div>
+            <div class="reviewer-info">James W.</div>
+            <div class="reviewer-loc">Garland, TX · Facebook</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-body">"Three other HVAC companies told me I needed a new unit ($6,000+). Cool Breeze diagnosed the real problem — a $180 fix. Honest people are rare. These guys are the real deal."</div>
+        <div class="reviewer">
+          <div class="reviewer-init" style="background: linear-gradient(135deg, #6A1B9A, #4A148C);">DM</div>
+          <div>
+            <div class="reviewer-info">Diana M.</div>
+            <div class="reviewer-loc">Mesquite, TX · Yelp</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-body">"Carlos installed our new unit in one day — neat, professional, and explained everything. Teresa called to follow up a week later. You don't get service like this from the big guys."</div>
+        <div class="reviewer">
+          <div class="reviewer-init" style="background: linear-gradient(135deg, #BF360C, #870000);">RP</div>
+          <div>
+            <div class="reviewer-info">Robert P.</div>
+            <div class="reviewer-loc">Irving, TX · Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-label">Don't Sweat It</div>
+  <div class="cta-title">Ready to Feel the Difference?</div>
+  <div class="cta-sub">Free estimates. Upfront pricing. Same-day service available.<br>Serving Dallas, Plano, Garland, Mesquite, Irving & all of DFW.</div>
+  <div class="cta-buttons">
+    <a href="tel:2145550183" class="btn-white">Call (214) 555-0183</a>
+    <a href="mailto:hello@coolbreezecomfort.com" class="btn-outline-white">Request a Free Estimate</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Cool Breeze <span>Comfort</span></div>
+    <div class="footer-info" style="margin-top: 8px;">Family-owned HVAC · Dallas–Fort Worth · Since 2009</div>
+  </div>
+  <div class="footer-info" style="text-align: center;">
+    Serving Dallas · Plano · Garland<br>Mesquite · Irving · Richardson
+  </div>
+  <div>
+    <div class="footer-links">
+      <a href="#">Services</a>
+      <a href="#">About</a>
+      <a href="#">Reviews</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-info" style="margin-top: 12px; text-align: right;">© 2026 Cool Breeze Comfort. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
